@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Despierta tus sentidos — Airbnb Experience</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white:      #FFFFFF;
+  --snow:       #F8F6FF;
+  --lavender:   #F0EBFF;
+  --lila:       #B49FE0;
+  --violet:     #7C5CBF;
+  --deep:       #3D2275;
+  --ink:        #1A1A2E;
+  --muted:      #6B6580;
+  --divider:    #E4DCF7;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--deep);
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 2rem 3rem;
+  text-align: center;
+}
+header::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -80px;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(180,159,224,0.35) 0%, transparent 70%);
+  pointer-events: none;
+}
+header::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,92,191,0.4) 0%, transparent 70%);
+  pointer-events: none;
+}
+.header-inner { position: relative; z-index: 1; }
+.eyebrow {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lila);
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(180,159,224,0.35);
+  padding: 0.3rem 1rem;
+  border-radius: 100px;
+}
+header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 7vw, 3.8rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+header h1 em {
+  font-style: italic;
+  color: var(--lila);
+}
+.header-sub {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.08em;
+  margin-top: 1rem;
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+.badge {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(180,159,224,0.3);
+  color: rgba(255,255,255,0.75);
+  font-size: 0.7rem;
+  font-weight: 400;
+  padding: 0.28rem 0.9rem;
+  border-radius: 100px;
+  letter-spacing: 0.04em;
+}
+
+/* ── LAYOUT ── */
+.container {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ── SECTION ── */
+.section {
+  padding: 2.75rem 0;
+  border-bottom: 1px solid var(--divider);
+}
+.section:last-child { border-bottom: none; }
+
+.label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--violet);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: var(--deep);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--deep);
+  margin-bottom: 0.25rem;
+}
+p {
+  color: #3A3550;
+  font-size: 0.9rem;
+  margin-bottom: 0.85rem;
+  line-height: 1.7;
+}
+p:last-child { margin-bottom: 0; }
+p em { color: var(--violet); font-style: italic; }
+
+/* ── ALERT BOX ── */
+.alert {
+  background: var(--lavender);
+  border-left: 3px solid var(--violet);
+  padding: 1rem 1.25rem;
+  border-radius: 0 8px 8px 0;
+  margin: 1rem 0;
+}
+.alert p { margin: 0; font-size: 0.85rem; color: var(--deep); }
+.alert strong { color: var(--violet); font-weight: 600; }
+
+/* ── TIMELINE ── */
+.timeline { margin-top: 1.25rem; }
+.tl-item {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 0 1.25rem;
+  margin-bottom: 1.5rem;
+  align-items: start;
+}
+.tl-time {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--lila);
+  letter-spacing: 0.04em;
+  text-align: right;
+  padding-top: 0.2rem;
+  white-space: nowrap;
+}
+.tl-body {
+  border-left: 1.5px solid var(--divider);
+  padding-left: 1.1rem;
+  padding-bottom: 0.5rem;
+}
+.tl-title {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--deep);
+  margin-bottom: 0.2rem;
+}
+.tl-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* ── CARDS GRID ── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+.card {
+  background: var(--lavender);
+  border-radius: 12px;
+  padding: 1.1rem;
+  border: 1px solid var(--divider);
+}
+.card-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.card-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--deep);
+  margin-bottom: 0.25rem;
+}
+.card-text {
+  font-size: 0.76rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ── DARK CARD ── */
+.dark-card {
+  background: var(--deep);
+  border-radius: 14px;
+  padding: 1.75rem;
+  margin-top: 1.1rem;
+}
+.dark-card p {
+  color: rgba(255,255,255,0.78);
+  font-size: 0.875rem;
+  margin-bottom: 0.6rem;
+}
+.dark-card p:last-child { margin-bottom: 0; }
+.dark-card strong { color: var(--lila); }
+
+/* ── LIST ── */
+ul.clean {
+  list-style: none;
+  margin-top: 0.75rem;
+}
+ul.clean li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 0 0.5rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--divider);
+  font-size: 0.875rem;
+  color: #3A3550;
+  align-items: start;
+}
+ul.clean li:last-child { border-bottom: none; }
+ul.clean li::before {
+  content: '→';
+  color: var(--lila);
+  font-size: 0.8rem;
+  padding-top: 0.05rem;
+}
+
+/* ── COLLEAGUE SECTION ── */
+.colleague-divider {
+  background: linear-gradient(135deg, var(--violet) 0%, var(--lila) 100%);
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+.colleague-divider h2 {
+  font-family: 'Cormorant Garamond', serif;
+  color: white;
+  font-size: 1.8rem;
+  font-weight: 300;
+  margin-bottom: 0.4rem;
+}
+.colleague-divider p {
+  color: rgba(255,255,255,0.75);
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+/* ── CHECKLIST ── */
+ul.check {
+  list-style: none;
+  margin-top: 0.75rem;
+}
+ul.check li {
+  padding: 0.55rem 0;
+  padding-left: 1.6rem;
+  position: relative;
+  font-size: 0.875rem;
+  color: #3A3550;
+  border-bottom: 1px solid var(--divider);
+}
+ul.check li:last-child { border-bottom: none; }
+ul.check li::before {
+  content: '○';
+  position: absolute;
+  left: 0;
+  color: var(--violet);
+  font-size: 0.75rem;
+  top: 0.65rem;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+  font-size: 0.68rem;
+  padding: 1.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 480px) {
+  .grid { grid-template-columns: 1fr; }
+  header h1 { font-size: 2.1rem; }
+  .tl-item { grid-template-columns: 44px 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ PARTE 1: AIRBNB ══════════════ -->
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">Airbnb Experience · Fitness y bienestar · CDMX</div>
+    <h1>Despierta tus sentidos<br><em>en el Bosque de Chapultepec</em></h1>
+    <p class="header-sub">2 horas · Al aire libre · Grupos pequeños · Español &amp; English</p>
+    <div class="badges">
+      <span class="badge">Chapultepec, Sección 1</span>
+      <span class="badge">Máx. 8 personas</span>
+      <span class="badge">Todas las edades</span>
+      <span class="badge">Bienestar sensorial</span>
+    </div>
+  </div>
+</header>
+
+<!-- TÍTULO OFICIAL -->
+<div class="container">
+<div class="section">
+  <span class="label">Título oficial del anuncio</span>
+  <h2>Awaken Your Senses: Mindful Forest Ritual in Chapultepec</h2>
+  <p><em>(Español: Despierta tus sentidos: ritual sensorial en el Bosque de Chapultepec)</em></p>
+  <div class="alert">
+    <p><strong>Nota Airbnb:</strong> El título empieza con verbo de acción ("Awaken / Despierta") y describe claramente la experiencia y el lugar — cumple los estándares de la plataforma.</p>
+  </div>
+</div>
+
+<!-- DESCRIPCIÓN GANCHO -->
+<div class="section">
+  <span class="label">Descripción — bloque 1: el gancho</span>
+  <h2>What we'll experience together</h2>
+  <p>When did you last truly <em>listen</em> to a forest? Or hold a flower and stay with its scent — not naming it, just feeling it?</p>
+  <p>This is a two-hour guided sensory journey through Chapultepec, one of the world's largest urban forests. Drawing from neuroscience and mindful awareness, we'll awaken all five senses — and two you might not have known you had: your sense of inner body and your sense of self in space.</p>
+  <p>You'll leave with a flower crown in your hair, forest sounds still in your ears, and a new, unhurried way of inhabiting your own body.</p>
+</div>
+
+<!-- QUÉ HARÁN -->
+<div class="section">
+  <span class="label">Descripción — bloque 2: qué harán</span>
+  <h2>How it unfolds</h2>
+  <p>We begin at the Canadian Totem Pole — one of Chapultepec's most quietly striking landmarks — where your guide introduces the science of the senses in a way that feels like curiosity, not a lecture.</p>
+  <p>From there, the forest becomes our laboratory. A guided sensory walk with deliberate pauses. A flower crown ritual with seasonal fruits and aromatic herbs. A movement exercise with the sounds of the trees. A closing tea ceremony. All of it slow, all of it yours to feel.</p>
+  <p>No experience needed. Just curiosity and comfortable shoes.</p>
+  <p><em>This experience is co-facilitated by two guides: a clinical psychologist and neuroscience specialist.</em></p>
+</div>
+
+<!-- POR QUÉ YO -->
+<div class="section">
+  <span class="label">Por qué soy la persona indicada — campo Airbnb</span>
+  <h2>Your guide</h2>
+  <p>I'm a licensed clinical psychologist and PhD candidate in Behavioral Neuroscience at UNAM, with over eight years of clinical practice and research focused on the mind-body connection. My work centers on how the nervous system processes sensory information — which means I don't just lead you through a walk in the forest. I help you understand what your body is actually doing when it pays attention.</p>
+  <p>I teach neuroscience and mindfulness-based approaches at two universities in Mexico City, and my research on sensory awareness and nervous system regulation has been published in peer-reviewed journals. This experience distills years of that work into something you can feel in your hands, your breath, and the soles of your feet.</p>
+  <p><em>The experience is co-facilitated with a colleague equally trained in body-based wellness practices.</em></p>
+</div>
+
+<!-- ITINERARIO -->
+<div class="section">
+  <span class="label">Itinerario detallado</span>
+  <h2>Los momentos de la experiencia</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">0–15 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Bienvenida en el Tótem Canadiense</div>
+        <p class="tl-desc">Presentación del grupo e intención del día. Ejercicio breve de respiración para anclar la atención al momento presente.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">15–30 min</div>
+      <div class="tl-body">
+        <div class="tl-title">El mapa de tus sentidos</div>
+        <p class="tl-desc">Introducción vivencial a los cinco sentidos más propiocepción e interocepción. Actividad de reflexión breve: "¿qué te da bienestar con cada sentido?"</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">30–60 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Recorrido sensorial guiado</div>
+        <p class="tl-desc">Caminata pausada por el bosque con momentos de atención dirigida: texturas de corteza, sonidos en capas, luz entre el follaje, olor a tierra húmeda.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">60–85 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Estación sensorial: coronas, fruta y aromas</div>
+        <p class="tl-desc">Nos sentamos. Cada persona recibe su corona de flores frescas. Degustación guiada de frutas de temporada, hierbas aromáticas y té con atención plena a gusto, olfato y tacto.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">85–100 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Bailando mi sentir</div>
+        <p class="tl-desc">Movimiento libre y guiado con los sonidos del bosque. Sin pasos ni técnica — solo el cuerpo siguiendo lo que escucha.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">100–120 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Cierre y té</div>
+        <p class="tl-desc">Compartir breve en círculo. Foto grupal con coronas. Espacio abierto para quienes quieran continuar el camino.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUÉ INCLUYE -->
+<div class="section">
+  <span class="label">Qué incluye la experiencia</span>
+  <h2>Lo que llevas contigo</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">🌸</div>
+      <div class="card-title">Corona de flores frescas</div>
+      <p class="card-text">Hecha con flores de temporada. Es tuya para llevarte.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🍓</div>
+      <div class="card-title">Degustación sensorial</div>
+      <p class="card-text">Frutas frescas, hierbas aromáticas locales y té de cierre.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <div class="card-title">Guía especializada</div>
+      <p class="card-text">Dos facilitadoras: psicóloga clínica y especialista en neurociencia.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <div class="card-title">Tarjeta de sentidos</div>
+      <p class="card-text">Tu "mapa sensorial personal" para llevarte como recuerdo.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PARA QUIÉN ES -->
+<div class="section">
+  <span class="label">Para quién es esta experiencia</span>
+  <h2>Quién disfruta este ritual</h2>
+  <ul class="clean">
+    <li>Viajeros que buscan algo auténtico y diferente en CDMX más allá del turismo convencional</li>
+    <li>Personas interesadas en bienestar, mindfulness o neurociencia aplicada</li>
+    <li>Quienes quieren reconectar con su cuerpo de forma creativa, sin presión y al aire libre</li>
+    <li>Parejas o amigos que buscan una experiencia compartida e inusual</li>
+    <li>Cualquiera que nunca haya pensado en "escuchar" un bosque</li>
+  </ul>
+</div>
+
+<!-- QUÉ TRAER -->
+<div class="section">
+  <span class="label">Qué traer</span>
+  <div class="dark-card">
+    <p><strong>Ropa cómoda</strong> para caminar y sentarse en el pasto.</p>
+    <p><strong>Calzado cerrado</strong> — el bosque tiene terreno irregular.</p>
+    <p><strong>Botella de agua.</strong></p>
+    <p><strong>Mente abierta.</strong> No se necesita experiencia previa en meditación ni ninguna práctica particular.</p>
+    <p style="margin-top:0.75rem; font-size:0.78rem; color:rgba(255,255,255,0.4);">La experiencia se realiza al aire libre. En caso de lluvia intensa se reagenda sin costo adicional.</p>
+  </div>
+</div>
+
+<!-- DATOS LOGÍSTICOS -->
+<div class="section">
+  <span class="label">Datos operativos para el registro</span>
+  <h2>Información logística</h2>
+  <ul class="clean">
+    <li><strong>Duración:</strong> 2 horas</li>
+    <li><strong>Tamaño del grupo:</strong> mínimo 2, máximo 8 personas</li>
+    <li><strong>Precio sugerido:</strong> $40–50 USD por persona</li>
+    <li><strong>Punto de encuentro:</strong> Tótem Canadiense, Bosque de Chapultepec, 1ª Sección</li>
+    <li><strong>Idiomas:</strong> Español e inglés</li>
+    <li><strong>Categoría Airbnb:</strong> Fitness y bienestar</li>
+    <li><strong>Cancelación:</strong> reembolso completo con 24 hrs de anticipación</li>
+    <li><strong>Fotos necesarias:</strong> mínimo 5 (sin texto, a color — una por momento clave)</li>
+  </ul>
+  <div class="alert" style="margin-top:1.25rem;">
+    <p><strong>Pendiente antes de publicar:</strong> verificar con Airbnb si la actividad requiere licencia o seguro específico para experiencias de bienestar al aire libre en México.</p>
+  </div>
+</div>
+</div><!-- /container -->
+
+<!-- ══════════════ PARTE 2: BRIEF COLEGA ══════════════ -->
+
+<div class="colleague-divider">
+  <h2>Brief para tu colega</h2>
+  <p>Documento de trabajo interno — M&amp;B Holistic Health</p>
+</div>
+
+<div class="container">
+
+<div class="section">
+  <span class="label">De dónde venimos</span>
+  <h2>El contexto</h2>
+  <p>Hace un tiempo diseñamos juntas el taller <em>Erotizando mi sensualidad</em>: cuatro sesiones online sobre derechos al placer, apropiación corporal e identidad erótica. Tuvimos muy pocas inscripciones. Al analizarlo, identificamos que "sensualidad" activaba asociaciones con sexo explícito antes de que la gente leyera el contenido — el lenguaje generaba fricción antes que curiosidad.</p>
+  <p>Decidimos no descartar el trabajo sino reencuadrarlo. El taller completo sigue siendo la meta a mediano plazo, pero necesitamos un punto de entrada diferente: una experiencia breve, presencial y sin carga semántica problemática que funcione como primer contacto.</p>
+</div>
+
+<div class="section">
+  <span class="label">La propuesta nueva</span>
+  <h2>Qué vamos a hacer</h2>
+  <p>Vamos a diseñar una experiencia de 2 horas en el Bosque de Chapultepec y subirla a <em>Airbnb Experiences</em>, categoría Fitness y bienestar. Yo soy Superhost pero nunca he activado la sección de experiencias — este sería el piloto.</p>
+  <p>Tomamos las actividades sensoriales de las sesiones 2 y 3 del taller original — el Tablero de los sentidos y el Sensorama — y las transformamos en algo presencial, físico y fotogénico, anclado en el bosque.</p>
+  <p>El nombre oficial es <strong>"Awaken Your Senses: Mindful Forest Ritual in Chapultepec"</strong>. Usamos inglés como idioma principal del título porque el público de Airbnb Experiences en CDMX son principalmente turistas extranjeros que buscan algo auténtico, místico y memorable.</p>
+</div>
+
+<div class="section">
+  <span class="label">La lógica del embudo</span>
+  <h2>Por qué Airbnb primero</h2>
+  <p>No abandonamos el taller — lo movemos al final de un embudo más inteligente:</p>
+  <ul class="clean">
+    <li><strong>Airbnb (ahora):</strong> primer contacto, bajo compromiso, bajo costo, público nuevo que no nos conoce</li>
+    <li><strong>Grupo de WhatsApp:</strong> comunidad con quienes ya vivieron la experiencia y quieren más</li>
+    <li><strong>Taller completo (después):</strong> oferta para quienes quieren profundizar — ya con confianza establecida</li>
+  </ul>
+  <p style="margin-top:1rem;">La experiencia sensorial en el bosque no tiene ninguna de las palabras que generaron fricción antes. Es bienestar, naturaleza, cuerpo, presencia. Eso sí vende — y prepara el terreno para todo lo demás.</p>
+</div>
+
+<div class="section">
+  <span class="label">Cómo fluye la experiencia</span>
+  <h2>Los momentos que facilitamos juntas</h2>
+  <p style="margin-bottom:1.25rem;">Podemos dividir los momentos según nuestras fortalezas. Te propongo esta distribución inicial para discutirla:</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">15 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Bienvenida + respiración — Tótem Canadiense</div>
+        <p class="tl-desc">Presentación, intención del día, ejercicio de anclaje. Punto de partida físico y simbólico.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">15 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Marco de los sentidos</div>
+        <p class="tl-desc">Explicación vivencial de sentidos, propiocepción e interocepción. Narrado como curiosidad, no como clase.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">30 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Recorrido sensorial guiado</div>
+        <p class="tl-desc">Caminata con pausas de atención dirigida a cada sentido en el entorno del bosque.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">25 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Estación sensorial: coronas, fruta, aromas y té</div>
+        <p class="tl-desc">Nos sentamos. Degustación guiada con atención plena. El momento más fotogénico — clave para redes.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">15 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Bailando mi sentir</div>
+        <p class="tl-desc">Movimiento libre con el sonido del bosque. Adaptación de la actividad original del taller.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">15 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Cierre en círculo + té</div>
+        <p class="tl-desc">Compartir breve. Foto grupal con coronas. Semilla natural para el grupo de WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <span class="label">Qué llevamos nosotras</span>
+  <h2>Materiales y logística</h2>
+  <ul class="clean">
+    <li>Coronas de flores frescas (una por participante) — podemos hacerlas juntas la tarde anterior</li>
+    <li>Frutas de temporada: algo dulce y algo ácido para contraste sensorial consciente</li>
+    <li>Hierbas aromáticas: romero, lavanda, copal u otras que consigamos en el mercado</li>
+    <li>Termo con té de hierbas para el cierre</li>
+    <li>Tarjetas del "Mapa de mis sentidos" — impresas o escritas a mano</li>
+    <li>Tapete o tela para sentarnos en la estación sensorial</li>
+    <li>Las fotos que ya tenemos de la sesión con coronas, té y escritura sirven como fotos del anuncio</li>
+  </ul>
+</div>
+
+<div class="section">
+  <span class="label">Pendientes para resolver juntas</span>
+  <h2>Próximos pasos</h2>
+  <ul class="check">
+    <li>Definir fecha del piloto — sesión de prueba con personas de confianza antes de publicar</li>
+    <li>Dividir los momentos entre las dos: quién facilita qué</li>
+    <li>Confirmar precio final en Airbnb ($40–50 USD es la propuesta)</li>
+    <li>Revisar si necesitamos licencia o seguro específico para la actividad en México</li>
+    <li>Seleccionar y preparar las 5 fotos para el anuncio (mínimo requerido, sin texto)</li>
+    <li>Revisar juntas el texto en inglés antes de publicar</li>
+    <li>Definir el mensaje de invitación al grupo de WhatsApp post-experiencia</li>
+  </ul>
+</div>
+
+</div><!-- /container -->
+
+<footer>M&amp;B Holistic Health &nbsp;·&nbsp; Forest Awakening &nbsp;·&nbsp; Documento de trabajo interno</footer>
+
+</body>
+</html>
