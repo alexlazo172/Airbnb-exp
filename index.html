@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Despierta tus sentidos — Parque Bicentenario</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white:    #FFFFFF;
+  --snow:     #F8F6FF;
+  --lavender: #F0EBFF;
+  --lila:     #B49FE0;
+  --violet:   #7C5CBF;
+  --deep:     #3D2275;
+  --ink:      #1A1A2E;
+  --muted:    #6B6580;
+  --divider:  #E4DCF7;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+header {
+  background: var(--deep);
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 2rem 3rem;
+  text-align: center;
+}
+header::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -80px;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(180,159,224,0.35) 0%, transparent 70%);
+  pointer-events: none;
+}
+header::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,92,191,0.4) 0%, transparent 70%);
+  pointer-events: none;
+}
+.header-inner { position: relative; z-index: 1; }
+.eyebrow {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lila);
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(180,159,224,0.35);
+  padding: 0.3rem 1rem;
+  border-radius: 100px;
+}
+header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+header h1 em { font-style: italic; color: var(--lila); }
+.header-sub {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.08em;
+  margin-top: 1rem;
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+.badge {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(180,159,224,0.3);
+  color: rgba(255,255,255,0.75);
+  font-size: 0.7rem;
+  padding: 0.28rem 0.9rem;
+  border-radius: 100px;
+}
+
+.container { max-width: 660px; margin: 0 auto; padding: 0 1.5rem; }
+
+.section { padding: 2.75rem 0; border-bottom: 1px solid var(--divider); }
+.section:last-child { border-bottom: none; }
+
+.label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--violet);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: var(--deep);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+p {
+  color: #3A3550;
+  font-size: 0.9rem;
+  margin-bottom: 0.85rem;
+  line-height: 1.7;
+}
+p:last-child { margin-bottom: 0; }
+p em { color: var(--violet); font-style: italic; }
+
+.alert {
+  background: var(--lavender);
+  border-left: 3px solid var(--violet);
+  padding: 1rem 1.25rem;
+  border-radius: 0 8px 8px 0;
+  margin: 1rem 0;
+}
+.alert p { margin: 0; font-size: 0.85rem; color: var(--deep); }
+.alert strong { color: var(--violet); font-weight: 600; }
+
+.timeline { margin-top: 1.25rem; }
+.tl-item {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 0 1.25rem;
+  margin-bottom: 1.5rem;
+  align-items: start;
+}
+.tl-time {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--lila);
+  text-align: right;
+  padding-top: 0.2rem;
+  white-space: nowrap;
+}
+.tl-body {
+  border-left: 1.5px solid var(--divider);
+  padding-left: 1.1rem;
+  padding-bottom: 0.5rem;
+}
+.tl-title {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--deep);
+  margin-bottom: 0.2rem;
+}
+.tl-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+.card {
+  background: var(--lavender);
+  border-radius: 12px;
+  padding: 1.1rem;
+  border: 1px solid var(--divider);
+}
+.card-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.card-title { font-size: 0.8rem; font-weight: 600; color: var(--deep); margin-bottom: 0.25rem; }
+.card-text { font-size: 0.76rem; color: var(--muted); line-height: 1.5; }
+
+.dark-card {
+  background: var(--deep);
+  border-radius: 14px;
+  padding: 1.75rem;
+  margin-top: 1.1rem;
+}
+.dark-card p { color: rgba(255,255,255,0.78); font-size: 0.875rem; margin-bottom: 0.6rem; }
+.dark-card p:last-child { margin-bottom: 0; }
+.dark-card strong { color: var(--lila); }
+
+ul.clean { list-style: none; margin-top: 0.75rem; }
+ul.clean li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 0 0.5rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--divider);
+  font-size: 0.875rem;
+  color: #3A3550;
+  align-items: start;
+}
+ul.clean li:last-child { border-bottom: none; }
+ul.clean li::before { content: '→'; color: var(--lila); font-size: 0.8rem; padding-top: 0.05rem; }
+
+/* PHOTO GUIDE */
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+.photo-card {
+  background: var(--lavender);
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--divider);
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 0 0.75rem;
+  align-items: start;
+}
+.photo-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--lila);
+  line-height: 1;
+}
+.photo-title { font-size: 0.85rem; font-weight: 600; color: var(--deep); margin-bottom: 0.2rem; }
+.photo-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+.colleague-divider {
+  background: linear-gradient(135deg, var(--violet) 0%, var(--lila) 100%);
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+.colleague-divider h2 {
+  font-family: 'Cormorant Garamond', serif;
+  color: white;
+  font-size: 1.8rem;
+  font-weight: 300;
+  margin-bottom: 0.4rem;
+}
+.colleague-divider p { color: rgba(255,255,255,0.75); font-size: 0.82rem; margin: 0; }
+
+ul.check { list-style: none; margin-top: 0.75rem; }
+ul.check li {
+  padding: 0.55rem 0;
+  padding-left: 1.6rem;
+  position: relative;
+  font-size: 0.875rem;
+  color: #3A3550;
+  border-bottom: 1px solid var(--divider);
+}
+ul.check li:last-child { border-bottom: none; }
+ul.check li::before {
+  content: '○';
+  position: absolute;
+  left: 0;
+  color: var(--violet);
+  font-size: 0.75rem;
+  top: 0.65rem;
+}
+
+/* KIT SENSORIAL */
+.kit-section {
+  background: var(--snow);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  border: 1px solid var(--divider);
+}
+.kit-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--deep);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+  font-size: 0.68rem;
+  padding: 1.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 480px) {
+  .grid { grid-template-columns: 1fr; }
+  header h1 { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ PARTE 1: AIRBNB ══════════════ -->
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">Airbnb Experience · Fitness y bienestar · CDMX</div>
+    <h1>Despierta tus sentidos<br><em>en el Parque Bicentenario</em></h1>
+    <p class="header-sub">2 horas · Al aire libre · Grupos pequeños · Español &amp; English</p>
+    <div class="badges">
+      <span class="badge">Entrada norte — Metro Refinería L6</span>
+      <span class="badge">Máx. 8 personas</span>
+      <span class="badge">Todas las edades</span>
+      <span class="badge">Bienestar sensorial</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- TÍTULO OFICIAL -->
+<div class="section">
+  <span class="label">Título oficial del anuncio</span>
+  <h2>Despierta tus sentidos en el Parque Bicentenario</h2>
+  <p><em>(Inglés: Awaken Your Senses: Mindful Nature Ritual in Parque Bicentenario)</em></p>
+  <div class="alert">
+    <p><strong>Punto de encuentro:</strong> Entrada norte del Parque Bicentenario, frente a Metro Refinería (Línea 6) — nos encontramos en las puertas peatonales sobre Av. Conscripto.</p>
+  </div>
+</div>
+
+<!-- DESCRIPCIÓN -->
+<div class="section">
+  <span class="label">Descripción — el gancho</span>
+  <h2>What we'll experience together</h2>
+  <p>When did you last truly <em>listen</em> to a park? Or hold a sprig of lavender and stay with its scent — not naming it, just feeling it?</p>
+  <p>This is a two-hour guided sensory journey through Parque Bicentenario, one of Mexico City's most beautiful green spaces. Drawing from neuroscience and mindful awareness, we'll walk the park awakening all five senses — and two you might not have known you had: your sense of inner body and your sense of self in space.</p>
+  <p>You'll leave with aromatic herbs in your hands, nature sounds still in your ears, and a new, unhurried way of inhabiting your own body.</p>
+  <p><em>This experience is co-facilitated by two guides: a clinical psychologist and neuroscience specialist.</em></p>
+</div>
+
+<!-- ITINERARIO -->
+<div class="section">
+  <span class="label">Itinerario detallado — listo para Airbnb</span>
+  <h2>Cómo fluye la experiencia</h2>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-time">0–10 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Encuentro en la entrada norte</div>
+        <p class="tl-desc">Bienvenida del grupo, presentación e intención del día. Partimos juntas desde Metro Refinería.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">10–35 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Recorrido sensorial guiado</div>
+        <p class="tl-desc">Caminata desde la entrada hasta el lago con pausas dirigidas: texturas de árboles, sonidos del entorno, aromas naturales, luz y sombra. El camino mismo es la primera actividad.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">35–50 min</div>
+      <div class="tl-body">
+        <div class="tl-title">El mapa de tus sentidos</div>
+        <p class="tl-desc">Ya junto al lago: reflexión breve sobre qué le dio bienestar a cada sentido durante el recorrido. Primero se vive, luego se nombra.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">50–80 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Estación sensorial bajo la sombra</div>
+        <p class="tl-desc">Nos sentamos en el área verde junto al lago. Ramitas de romero y lavanda, pañuelo con aceite esencial, frutas de temporada y té — todo con atención plena al gusto, olfato y tacto.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">80–100 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Bailando mi sentir</div>
+        <p class="tl-desc">Movimiento libre guiado por los sonidos del parque. Sin pasos ni técnica — solo el cuerpo siguiendo lo que escucha.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">100–120 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Cierre en círculo y té</div>
+        <p class="tl-desc">Compartir breve junto al lago. Foto grupal. Espacio abierto para quienes quieran continuar el camino.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- KIT SENSORIAL -->
+<div class="section">
+  <span class="label">Kit sensorial — qué incluye</span>
+  <h2>Lo que llevas contigo</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">🌿</div>
+      <div class="card-title">Ramita de romero o lavanda</div>
+      <p class="card-text">Hierba aromática fresca atada. Activa olfato y tacto durante el recorrido.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🪴</div>
+      <div class="card-title">Pañuelo con aceite esencial</div>
+      <p class="card-text">Tu recuerdo de la experiencia — sigue oliendo bien días después.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🍓</div>
+      <div class="card-title">Degustación sensorial</div>
+      <p class="card-text">Frutas frescas de temporada y té de hierbas con atención plena.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <div class="card-title">Guía especializada</div>
+      <p class="card-text">Dos facilitadoras: psicóloga clínica y especialista en neurociencia.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PARA QUIÉN ES -->
+<div class="section">
+  <span class="label">Para quién es</span>
+  <h2>Quién disfruta este ritual</h2>
+  <ul class="clean">
+    <li>Viajeros que buscan algo auténtico y diferente en CDMX más allá del turismo convencional</li>
+    <li>Personas interesadas en bienestar, mindfulness o neurociencia aplicada</li>
+    <li>Quienes quieren reconectar con su cuerpo de forma creativa, sin presión y al aire libre</li>
+    <li>Parejas o amigos que buscan una experiencia compartida e inusual</li>
+    <li>Cualquiera que nunca haya pensado en "escuchar" un parque</li>
+  </ul>
+</div>
+
+<!-- QUÉ TRAER -->
+<div class="section">
+  <span class="label">Qué traer</span>
+  <div class="dark-card">
+    <p><strong>Ropa cómoda</strong> para caminar y sentarse en el pasto.</p>
+    <p><strong>Calzado cerrado</strong> — hay tramos de camino irregular.</p>
+    <p><strong>Botella de agua.</strong></p>
+    <p><strong>Mente abierta.</strong> No se necesita experiencia previa en meditación ni ninguna práctica particular.</p>
+    <p style="margin-top:0.75rem; font-size:0.78rem; color:rgba(255,255,255,0.4);">Experiencia al aire libre. En caso de lluvia intensa se reagenda sin costo.</p>
+  </div>
+</div>
+
+<!-- DATOS OPERATIVOS -->
+<div class="section">
+  <span class="label">Datos operativos para el registro</span>
+  <h2>Información logística</h2>
+  <ul class="clean">
+    <li><strong>Duración:</strong> 2 horas</li>
+    <li><strong>Grupo:</strong> mínimo 2, máximo 8 personas</li>
+    <li><strong>Precio sugerido:</strong> $40–50 USD por persona</li>
+    <li><strong>Punto de encuentro:</strong> Entrada norte, Parque Bicentenario — frente a Metro Refinería, Línea 6</li>
+    <li><strong>Idiomas:</strong> Español e inglés</li>
+    <li><strong>Categoría Airbnb:</strong> Fitness y bienestar</li>
+    <li><strong>Cancelación:</strong> reembolso completo con 24 hrs de anticipación</li>
+  </ul>
+</div>
+
+<!-- GUÍA DE FOTOS -->
+<div class="section">
+  <span class="label">Guía de fotos — ensayo del sábado</span>
+  <h2>Las 7 fotos que necesitan</h2>
+  <p style="margin-bottom:1.25rem;">Airbnb pide mínimo 5, una por actividad, sin texto, a color. Tomen 7 para tener margen de selección. La luz de tarde es perfecta.</p>
+
+  <div class="photo-grid">
+    <div class="photo-card">
+      <div class="photo-num">1</div>
+      <div>
+        <div class="photo-title">Encuentro en la entrada — foto obligatoria</div>
+        <p class="photo-desc">Las dos facilitadoras de frente al grupo con la entrada del parque visible al fondo. Luz natural, sin flash. Muestra el punto de partida real.</p>
+      </div>
+    </div>
+    <div class="photo-card">
+      <div class="photo-num">2</div>
+      <div>
+        <div class="photo-title">Recorrido en caminata</div>
+        <p class="photo-desc">Foto desde atrás del grupo caminando entre árboles con luz filtrándose entre el follaje. Captura movimiento real, no pose.</p>
+      </div>
+    </div>
+    <div class="photo-card">
+      <div class="photo-num">3</div>
+      <div>
+        <div class="photo-title">Pausa sensorial en árbol</div>
+        <p class="photo-desc">Alguien tocando la corteza o sosteniendo una ramita de romero cerca de la nariz. Momento íntimo con vegetación de fondo.</p>
+      </div>
+    </div>
+    <div class="photo-card">
+      <div class="photo-num">4</div>
+      <div>
+        <div class="photo-title">Estación sensorial completa — foto estrella</div>
+        <p class="photo-desc">Vista cenital (desde arriba) de la manta con frutas, té, ramitas de romero/lavanda y pañuelos desplegados junto al lago. Esta es la foto más importante.</p>
+      </div>
+    </div>
+    <div class="photo-card">
+      <div class="photo-num">5</div>
+      <div>
+        <div class="photo-title">Pañuelo y aromas en uso</div>
+        <p class="photo-desc">Primer plano de alguien sosteniendo el pañuelo o la ramita cerca del rostro, ojos cerrados. Vegetación o lago de fondo desenfocado.</p>
+      </div>
+    </div>
+    <div class="photo-card">
+      <div class="photo-num">6</div>
+      <div>
+        <div class="photo-title">Momento de movimiento</div>
+        <p class="photo-desc">Captura en movimiento junto al lago — brazos abiertos, cuerpo en acción. No posada. El lago visible al fondo.</p>
+      </div>
+    </div>
+    <div class="photo-card">
+      <div class="photo-num">7</div>
+      <div>
+        <div class="photo-title">Cierre grupal — foto de portada</div>
+        <p class="photo-desc">Todo el grupo sonriendo con las ramitas o pañuelos, lago o árboles de fondo, luz cálida de tarde. Esta puede ser la foto principal del anuncio.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert" style="margin-top:1.25rem;">
+    <p><strong>Reglas Airbnb para fotos:</strong> sin texto encima, a color, alta resolución, que se vea claramente que están en el parque — no en interior. Variedad de planos: general, medio y primer plano.</p>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<!-- ══════════════ PARTE 2: BRIEF COLEGA ══════════════ -->
+
+<div class="colleague-divider">
+  <h2>Brief para tu colega</h2>
+  <p>Versión actualizada — M&amp;B Holistic Health</p>
+</div>
+
+<div class="container">
+
+<div class="section">
+  <span class="label">Qué cambió y por qué</span>
+  <h2>La nueva versión</h2>
+  <p>El primer intento en Airbnb fue rechazado — probablemente por el título roto y fotos que no mostraban la actividad real. Decidimos hacer el ensayo en el <strong>Parque Bicentenario</strong> y usarlo como ubicación definitiva. Es accesible desde Metro Refinería (Línea 6), tiene lago, áreas verdes con sombra y es fotogénico.</p>
+  <p>También resolvimos el problema de las flores: no entraremos con flores frescas para evitar restricciones de ingreso por basura orgánica. Las sustituimos por <strong>ramitas de romero o lavanda atadas</strong> (olfato + tacto durante el recorrido) y <strong>pañuelos con aceite esencial</strong> (recuerdo que se llevan a casa). Misma experiencia sensorial, cero fricción logística.</p>
+</div>
+
+<div class="section">
+  <span class="label">Cómo fluye — versión actualizada</span>
+  <h2>Los momentos que facilitamos juntas</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">0–10 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Encuentro en entrada norte — Metro Refinería</div>
+        <p class="tl-desc">Bienvenida, presentación e intención del día. Partimos juntas desde la entrada.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">10–35 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Recorrido sensorial guiado hasta el lago</div>
+        <p class="tl-desc">Caminata con pausas dirigidas. El trayecto es la primera actividad — no llegamos al lago y empezamos, el camino ya es experiencia.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">35–50 min</div>
+      <div class="tl-body">
+        <div class="tl-title">El mapa de tus sentidos — junto al lago</div>
+        <p class="tl-desc">Reflexión breve sobre lo que sintieron durante el recorrido. Primero viven, luego nombran — secuencia más poderosa pedagógicamente.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">50–80 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Estación sensorial bajo la sombra</div>
+        <p class="tl-desc">Manta en el área verde. Ramitas aromáticas, pañuelo con aceite esencial, frutas y té. Momento más fotogénico — clave para las fotos del anuncio.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">80–100 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Bailando mi sentir</div>
+        <p class="tl-desc">Movimiento libre con los sonidos del parque. Adaptación de la actividad original del taller.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">100–120 min</div>
+      <div class="tl-body">
+        <div class="tl-title">Cierre en círculo y té</div>
+        <p class="tl-desc">Compartir breve. Foto grupal junto al lago. Semilla para el grupo de WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <span class="label">Qué llevamos</span>
+  <h2>Materiales para el sábado</h2>
+  <ul class="clean">
+    <li>Ramitas de romero o lavanda frescas atadas (una por participante) — fáciles de conseguir en cualquier mercado</li>
+    <li>Pañuelos de tela pequeños + aceite esencial para impregnarlos antes de llegar</li>
+    <li>Frutas de temporada: algo dulce y algo ácido para contraste sensorial</li>
+    <li>Termo con té de hierbas para el cierre</li>
+    <li>Manta o tela para sentarnos en la estación sensorial</li>
+    <li>Teléfono con carga completa — vamos a tomar las 7 fotos del anuncio ese día</li>
+  </ul>
+</div>
+
+<div class="section">
+  <span class="label">Pendientes antes del sábado</span>
+  <h2>Lista de preparación</h2>
+  <ul class="check">
+    <li>Confirmar hora de encuentro en entrada norte — Metro Refinería</li>
+    <li>Dividir qué momento facilita cada una</li>
+    <li>Conseguir ramitas de romero/lavanda y pañuelos</li>
+    <li>Preparar aceite esencial para los pañuelos la noche anterior</li>
+    <li>Llevar manta o tela para la estación sensorial</li>
+    <li>Tomar las 7 fotos de la guía — una por momento de la experiencia</li>
+    <li>Seleccionar las 5 mejores para subir a Airbnb (sin texto, a color)</li>
+    <li>Verificar licencia/seguro antes de reenviar el anuncio</li>
+  </ul>
+</div>
+
+</div>
+
+<footer>M&amp;B Holistic Health &nbsp;·&nbsp; Parque Bicentenario &nbsp;·&nbsp; Versión actualizada</footer>
+
+</body>
+</html>
